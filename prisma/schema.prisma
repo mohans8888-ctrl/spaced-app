@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  password  String   // simple plain text or simple hash for MVP
+  createdAt DateTime @default(now())
+
+  // Relationships
+  ownedOrganization Organization? // If user is Org Owner (One user can own at most one org for now)
+  campaigns         Campaign[]    // Campaigns created by this user
+}
+
+model Organization {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  logoUrl     String?  // Document upload proof
+  isVerified  Boolean  @default(false)
+  type        String   // SCHOOL, LIFE_EVENT, COMMUNITY
+  
+  ownerId     Int      @unique
+  owner       User     @relation(fields: [ownerId], references: [id])
+
+  campaigns   Campaign[]
+  createdAt   DateTime @default(now())
+}
+
+model Campaign {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  goalAmount  Float
+  currentAmount Float @default(0)
+  
+  type        String // SCHOOL, LIFE_EVENT, COMMUNITY - might be redundant if Org has it, but good for flexibility
+  template    String? // RED_CRESCENT, WEDDING, etc.
+  
+  imageUrl    String?
+  
+  status      String   @default("PENDING") // PENDING, APPROVED, REJECTED, ACTIVE, COMPLETED
+  endDate     DateTime?
+  
+  organizationId Int
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  
+  creatorId   Int
+  creator     User   @relation(fields: [creatorId], references: [id])
+
+  donations   Donation[]
+  createdAt   DateTime @default(now())
+}
+
+model Donation {
+  id          Int      @id @default(autoincrement())
+  amount      Float
+  donorName   String?
+  message     String?
+  
+  campaignId  Int
+  campaign    Campaign @relation(fields: [campaignId], references: [id])
+  
+  createdAt   DateTime @default(now())
+}
