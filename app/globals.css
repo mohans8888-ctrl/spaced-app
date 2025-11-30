@@ -3,27 +3,32 @@
 @plugin "tailwindcss-animate";
 
 :root {
-  --background: #FAF9F6;
-  --foreground: #171717;
-  
-  --primary: #33C7A5;
+  /* Brand Colours */
+  --primary: #005B5C; /* Deep Teal Blue */
   --primary-foreground: #ffffff;
   
-  --secondary: #FF8364;
-  --secondary-foreground: #ffffff;
+  --secondary: #33C7A6; /* Jade Mint */
+  --secondary-foreground: #005B5C;
+
+  --accent: #FF6F61; /* Sunset Coral */
+  --accent-foreground: #ffffff;
+
+  --neutral-light: #F4EDE4; /* Sand Beige */
+  --neutral-dark: #2C2C2C; /* Charcoal */
   
-  --accent: #FFC947;
-  --accent-foreground: #171717;
+  /* Semantic mappings */
+  --background: #F4EDE4; /* Using Neutral Light as background base */
+  --foreground: #2C2C2C; /* Using Neutral Dark as text base */
   
-  --muted: #f5f5f5;
-  --muted-foreground: #737373;
+  --muted: #e0d8cf;
+  --muted-foreground: #666666;
   
   --card: #ffffff;
-  --card-foreground: #171717;
+  --card-foreground: #2C2C2C;
   
-  --border: #e5e5e5;
-  --input: #e5e5e5;
-  --ring: #33C7A5;
+  --border: #e0d8cf;
+  --input: #ffffff;
+  --ring: #33C7A6;
 }
 
 @theme inline {
@@ -39,6 +44,9 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   
+  --color-neutral-light: var(--neutral-light);
+  --color-neutral-dark: var(--neutral-dark);
+
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   
@@ -53,12 +61,25 @@
   --radius-md: 0.5rem;
   --radius-sm: 0.25rem;
   
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), sans-serif;
+  --font-heading: var(--font-poppins), sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Custom Utilities for Gradients */
+.bg-gradient-brand {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+}
+
+.bg-gradient-soft {
+  background: linear-gradient(180deg, var(--neutral-light) 0%, #ffffff 100%);
 }
